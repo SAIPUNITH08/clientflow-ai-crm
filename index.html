@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light"/>
-<meta name="description" content="ClientFlow — AI CRM for agencies and freelancers. Leads, pipeline, clients, invoices and AI follow-ups in one workspace."/>
+<meta name="description" content="ClientFlow Phase 2 — AI CRM for agencies and freelancers. Leads, pipeline, AI Knowledge Q&A with cited sources, automations queue, analytics, audit log, demo Razorpay-style billing and AI follow-ups."/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M10 22V10l12 6-12 6z' fill='white'/%3E%3C/svg%3E"/>
 <title>ClientFlow — AI CRM for Agencies & Freelancers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +29,7 @@ h1,h2,h3{font-family:Sora,Manrope,system-ui,sans-serif;margin:0;letter-spacing:-
 .pill.hot{background:#fee2e2;color:#b91c1c}.pill.warm{background:#fef3c7;color:#92400e}.pill.cold{background:#e0e7ff;color:#3730a3}
 .pill.paid{background:#d1fae5;color:#065f46}.pill.sent{background:#dbeafe;color:#1e40af}.pill.draft{background:#e2e8f0;color:#475569}.pill.overdue{background:#fee2e2;color:#b91c1c}
 .pill.stage{background:#f1f5f9;color:#475569}
-nav{padding:2px 12px;display:flex;flex-direction:column;gap:3px}
+nav{padding:2px 12px;display:flex;flex-direction:column;gap:3px;overflow-y:auto;min-height:0}
 .navbtn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;color:#c3c9e8;padding:11px 12px;border-radius:11px;font-weight:700;font-size:14.5px;min-height:44px}
 .navbtn svg{flex:none}.navbtn:hover{background:rgba(255,255,255,.07);color:#fff}.navbtn.on{background:linear-gradient(90deg,rgba(79,70,229,.95),rgba(124,58,237,.85));color:#fff;box-shadow:0 10px 22px -12px rgba(124,58,237,.9)}
 .navbtn .cnt{margin-left:auto;background:rgba(255,255,255,.16);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px}
@@ -121,6 +121,30 @@ td{padding:14px 16px;border-bottom:1px solid #f0f2f8;vertical-align:middle}tr:la
 #toasts{position:fixed;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));right:18px;z-index:120;display:grid;gap:9px}
 .toast{background:#0f172a;color:#fff;font-weight:700;font-size:14px;padding:13px 17px;border-radius:13px;box-shadow:0 16px 34px -12px rgba(0,0,0,.45);display:flex;gap:9px;align-items:center;max-width:min(92vw,380px);animation:tin .25s ease}
 .toast svg{color:#34d399;flex:none}@keyframes tin{from{opacity:0;transform:translateY(8px)}}
+
+/* Phase 2 */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;font-weight:750;font-size:13px;padding:8px 13px;border-radius:999px;min-height:38px}
+.chip:hover{background:#e0e7ff}
+.src{border:1px solid var(--line);background:#fafbfe;border-radius:12px;padding:12px 14px;margin-top:9px}
+.src b{font-size:13.5px}.src p{margin:4px 0 0;color:var(--mut);font-size:13px;line-height:1.55;font-weight:600}
+.src .n{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:800;margin-right:7px}
+.answer{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:14px;padding:17px;line-height:1.7;font-size:14.5px;font-weight:550;white-space:pre-wrap}
+.pill.queued{background:#e0e7ff;color:#3730a3}.pill.running{background:#fef3c7;color:#92400e}.pill.completed{background:#d1fae5;color:#065f46}.pill.failed{background:#fee2e2;color:#b91c1c}
+.usage{margin:13px 0}.usage .uhead{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:6px}.usage .uhead span{color:var(--mut)}
+.matrix{overflow-x:auto}.matrix table{min-width:520px}.matrix td,.matrix th{text-align:center}.matrix td:first-child,.matrix th:first-child{text-align:left}
+.yes{color:var(--green);font-weight:900}.no{color:#cbd5e1;font-weight:900}
+code.key{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#0f172a;color:#a5f3fc;padding:11px 13px;border-radius:10px;display:block;word-break:break-all;font-size:13px;margin:12px 0}
+.paymethods{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
+.paym{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:13px 8px;font-weight:850;min-height:52px}
+.paym.on{border-color:var(--accent);background:#eef2ff;color:var(--accent)}
+.spin{width:18px;height:18px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:inline-block;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.quick button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:var(--sh)}
+.quick b{display:flex;gap:8px;align-items:center;font-size:14.5px}.quick span{display:block;color:var(--mut);font-size:12.5px;font-weight:650;margin-top:5px;line-height:1.45}
+@media(max-width:900px){.quick{grid-template-columns:1fr 1fr}.matrix table,.matrix thead,.matrix tbody,.matrix tr,.matrix td{display:revert}.matrix thead{display:table-header-group}.matrix td::before{content:none}}
+@media(max-width:560px){.quick{grid-template-columns:1fr}.paymethods{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:1180px){.kpis{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.arch{grid-template-columns:repeat(2,1fr)}.ai-grid{grid-template-columns:1fr}}
 @media(max-width:900px){
@@ -183,7 +207,16 @@ trend:'M3 17l6-6 4 4 8-8M15 7h6v6',target:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z
 db:'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
 shield:'M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6l7-3zM9 12l2 2 4-4',
 zap:'M13 2L4 14h6l-1 8 9-12h-6l1-8z',mail:'M3 6h18v12H3zM3 7l9 6 9-6',
-code:'M8 6l-6 6 6 6M16 6l6 6-6 6',refresh:'M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5'};
+code:'M8 6l-6 6 6 6M16 6l6 6-6 6',refresh:'M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5',
+book:'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5',
+clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',
+list:'M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01',
+key:'M14 10a4 4 0 1 0-4 4c.5 0 1-.1 1.4-.4L13 15h3v3h3v-3l-4.6-4.6c-.3.4-.9.6-1.4.6zM7 14h.01',
+hook:'M12 3v6a4 4 0 1 0 4 4M12 3a2 2 0 1 0 0 .01M8 21h8',
+download:'M12 3v12M6 11l6 6 6-6M4 21h16',
+play:'M6 4l14 8-14 8z',
+card:'M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18'};
 function ic(n,s){s=s||19;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+P[n]+'"/></svg>';}
 
 /* ---------- Helpers ---------- */
@@ -207,8 +240,11 @@ function seed(){
  function L(ws,name,company,email,phone,value,stage,source,notes,createdAgo,touchAgo){
   return{id:uid(),ws:ws,name:name,company:company,email:email,phone:phone,value:value,stage:stage,source:source,notes:notes,created:now-createdAgo*D,lastTouch:now-touchAgo*D};}
  function C(ws,name,company,email,phone,sinceAgo,projects){return{id:uid(),ws:ws,name:name,company:company,email:email,phone:phone,since:now-sinceAgo*D,projects:projects};}
- function I(ws,client,desc,amount,status,issuedAgo,dueIn){return{id:uid(),ws:ws,client:client,desc:desc,amount:amount,status:status,issued:now-issuedAgo*D,due:now+dueIn*D,number:"INV-"+Math.floor(1000+Math.random()*9000)};}
+ function I(ws,client,desc,amount,status,issuedAgo,dueIn,num){return{id:uid(),ws:ws,client:client,desc:desc,amount:amount,status:status,issued:now-issuedAgo*D,due:now+dueIn*D,number:num||("INV-"+Math.floor(1000+Math.random()*9000))};}
  function A(ws,text,kind,agoH){return{id:uid(),ws:ws,text:text,kind:kind||"",ts:now-agoH*36e5};}
+ function AU(ws,actor,action,agoH){return{id:uid(),ws:ws,actor:actor,action:action,ts:now-agoH*36e5};}
+ function J(ws,type,detail,status,agoH,result){return{id:uid(),ws:ws,type:type,detail:detail,status:status,created:now-agoH*36e5,runAt:status==="Queued"?null:now-(agoH-1)*36e5,result:result||""};}
+ function WH(ws,event,detail,agoH){return{id:uid(),ws:ws,event:event,detail:detail,status:"Delivered (simulated)",ts:now-agoH*36e5};}
  return{
   wsId:"punith",
   workspaces:[
@@ -254,15 +290,15 @@ function seed(){
    C("northloop","Mateo Alvarez","Alvarez Wines","mateo@alvarezwines.es","+34 655 555 019",210,2)
   ],
   invoices:[
-   I("punith","StyleLoop","E-commerce redesign — advance (50%)",82500,"Paid",20,-5),
+   I("punith","StyleLoop","E-commerce redesign — advance (50%)",82500,"Paid",20,-5,"INV-1031"),
    I("punith","AgroSense","IoT dashboard phase 1 — final",100000,"Paid",12,-2),
    I("punith","QuickBite","Ordering app maintenance — monthly",35000,"Sent",4,10),
-   I("punith","AyurWell","Booking system + reminders",68000,"Overdue",26,-9),
+   I("punith","AyurWell","Booking system + reminders",85000,"Overdue",26,-9,"INV-1038"),
    I("punith","CampusKart","Marketplace search upgrade",54000,"Draft",1,14),
    I("punith","StyleLoop","E-commerce redesign — final (50%)",82500,"Sent",2,12),
    I("northloop","Atelier Rossi","Portfolio + store launch",95000,"Paid",30,-4),
    I("northloop","Turner Law","Client portal — milestone 2",140000,"Sent",5,9),
-   I("northloop","Chen Dental","Appointment system support",42000,"Overdue",32,-12),
+   I("northloop","Chen Dental","Appointment system support",42000,"Overdue",32,-12,"INV-2044"),
    I("northloop","Alvarez Wines","Wine club subscriptions",78000,"Draft",1,15)
   ],
   activity:[
@@ -275,20 +311,77 @@ function seed(){
    A("northloop","Invoice to <b>Chen Dental</b> is now overdue","r",28),
    A("northloop","New lead <b>Lucas Meyer</b> from LinkedIn","a",49),
    A("northloop","Payment received from <b>Atelier Rossi</b>","g",96)
-  ]
+  ],
+  audit:[
+   AU("punith","Sai Punith K R","Lead Priya Sharma moved to Negotiation",3),
+   AU("punith","Sai Punith K R","Invoice INV-1041 sent to StyleLoop",9),
+   AU("punith","ClientFlow AI","Lead Sneha Kulkarni scored Warm (website)",26),
+   AU("punith","Ananya Rao","Invoice INV-1038 for AyurWell marked Overdue",50),
+   AU("punith","Sai Punith K R","Workspace Punith Studio switched to Pro plan (demo billing)",120),
+   AU("northloop","Sarah Kim","Lead Emma Wilson moved to Negotiation",5),
+   AU("northloop","ClientFlow AI","Invoice INV-2044 for Chen Dental marked Overdue",28),
+   AU("northloop","Sai Punith K R","New lead Lucas Meyer added from LinkedIn",49)
+  ],
+  jobs:[
+   J("punith","Lead follow-up reminder","Remind owner to follow up with Priya Sharma (BloomKart) — Negotiation","Completed",5,"Reminder delivered in-app (simulated)"),
+   J("punith","Overdue invoice reminder","Send payment reminder for INV-1038 · AyurWell · ₹85,000","Queued",2,""),
+   J("punith","AI lead scoring batch","Re-score all open leads with the latest activity signals","Queued",1,""),
+   J("punith","Weekly pipeline digest","Summarise pipeline, hot leads and overdue invoices for the team","Completed",30,"Digest generated (simulated email)"),
+   J("punith","Lead follow-up reminder","Follow up with Divya Reddy (EduSpark) — quiet for 4 days","Failed",8,"Simulated delivery failure — safe to retry"),
+   J("northloop","Overdue invoice reminder","Send payment reminder for INV-2044 · Chen Dental · ₹42,000","Queued",3,""),
+   J("northloop","Lead follow-up reminder","Follow up with Mia Garcia (Casa Verde Hotels) — quiet for 7 days","Queued",2,""),
+   J("northloop","AI lead scoring batch","Re-score all open leads with the latest activity signals","Completed",26,"8 leads re-scored (simulated worker)")
+  ],
+  webhooks:[
+   WH("punith","payment.captured","Demo Razorpay payment for Pro plan · ₹999 (simulated)",120),
+   WH("punith","subscription.activated","Punith Studio Pro subscription activated (simulated)",120),
+   WH("punith","invoice.paid","INV-1031 · StyleLoop · ₹82,500 marked paid",480),
+   WH("northloop","invoice.overdue","INV-2044 · Chen Dental · ₹42,000 is overdue (simulated)",28)
+  ],
+  apiKeys:[
+   {id:uid(),ws:"punith",name:"Production (demo)",prefix:"cf_live_9f2k",created:now-20*D,lastUsed:now-2*D,revoked:false},
+   {id:uid(),ws:"northloop",name:"Zapier (demo)",prefix:"cf_live_7ab1",created:now-9*D,lastUsed:null,revoked:false}
+  ],
+  aiUsage:{}
  };
 }
 
 /* ---------- State + persistence ---------- */
 var KEY="clientflow-demo-v1", S=null;
-function load(){try{var raw=localStorage.getItem(KEY);if(raw){S=JSON.parse(raw);if(S&&S.workspaces&&S.leads)return;}}catch(e){} S=seed();save();}
+function load(){try{var raw=localStorage.getItem(KEY);if(raw){S=JSON.parse(raw);if(S&&S.workspaces&&S.leads){
+  var fresh=seed();
+  ["audit","jobs","webhooks","apiKeys"].forEach(function(k){if(!Array.isArray(S[k]))S[k]=fresh[k];});
+  if(!S.aiUsage||typeof S.aiUsage!=="object")S.aiUsage={};
+  return;}}}catch(e){} S=seed();save();}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function ws(){return S.workspaces.filter(function(w){return w.id===S.wsId})[0]||S.workspaces[0]}
 function leads(){return S.leads.filter(function(l){return l.ws===S.wsId})}
 function clients(){return S.clients.filter(function(c){return c.ws===S.wsId})}
 function invoices(){return S.invoices.filter(function(i){return i.ws===S.wsId})}
 function acts(){return S.activity.filter(function(a){return a.ws===S.wsId}).sort(function(a,b){return b.ts-a.ts})}
-function log(text,kind){S.activity.unshift({id:uid(),ws:S.wsId,text:text,kind:kind||"",ts:Date.now()});}
+function log(text,kind){S.activity.unshift({id:uid(),ws:S.wsId,text:text,kind:kind||"",ts:Date.now()});
+ if(Array.isArray(S.audit))S.audit.unshift({id:uid(),ws:S.wsId,actor:"Sai Punith K R",action:String(text).replace(/<[^>]*>/g,""),ts:Date.now()});}
+function webhookLog(event,detail){if(!Array.isArray(S.webhooks))S.webhooks=[];
+ S.webhooks.unshift({id:uid(),ws:S.wsId,event:event,detail:detail,status:"Delivered (simulated)",ts:Date.now()});}
+var LIMITS={Free:{leads:15,members:5,invoices:10,aiDrafts:5},Pro:{leads:Infinity,members:Infinity,invoices:Infinity,aiDrafts:Infinity}};
+function aiMonthKey(){var d=new Date();return S.wsId+":"+d.getFullYear()+"-"+(d.getMonth()+1)}
+function usage(){return{leads:leads().length,members:ws().members.length,invoices:invoices().length,aiDrafts:(S.aiUsage&&S.aiUsage[aiMonthKey()])||0}}
+function limitHit(kind){var lim=(LIMITS[ws().plan]||LIMITS.Free)[kind];return usage()[kind]>=lim?lim:null}
+function upgradeModal(kind){
+ var names={leads:"leads",members:"team members",invoices:"invoices",aiDrafts:"AI drafts this month"};
+ var lim=(LIMITS.Free)[kind];
+ openModal("<h2 id='modalTitle'>Free plan limit reached</h2><p class='hint'>"+esc(ws().name)+" is on the Free plan ("+lim+" "+names[kind]+"). Upgrade to Pro for unlimited "+names[kind]+", AI Knowledge, automations and analytics.</p>"
+ +"<p class='hint'>Demo billing — the Razorpay-style checkout is simulated and charges nothing.</p>"
+ +"<div class='mfoot'><button class='btn' id='mCancel'>Not now</button><button class='btn pri' id='mUpgrade'>Upgrade to Pro — ₹999/mo (demo)</button></div>");
+ $("#mCancel").onclick=closeModal;
+ $("#mUpgrade").onclick=function(){checkoutModal();};
+}
+function usageHTML(){
+ var u=usage(),lim=LIMITS[ws().plan]||LIMITS.Free;
+ var rows=[["Leads","leads"],["Team members","members"],["Invoices","invoices"],["AI drafts this month","aiDrafts"]];
+ return rows.map(function(r){var l=lim[r[1]],pct=l===Infinity?6:Math.min(100,Math.round(u[r[1]]/l*100));
+  return '<div class="usage"><div class="uhead">'+r[0]+"<span>"+u[r[1]]+" / "+(l===Infinity?"Unlimited":l)+'</span></div><div class="track"><div class="fill" style="width:'+pct+'%"></div></div></div>'}).join("");
+}
 
 /* ---------- AI lead scoring (local model) ---------- */
 function scoreLead(l){
@@ -320,9 +413,9 @@ function scoreCell(l){var sc=scoreLead(l),col=sc.temp==="Hot"?"#dc2626":sc.temp=
  return '<div class="score"><span class="scorebar" aria-hidden="true"><i style="width:'+sc.score+'%;background:'+col+'"></i></span>'+tempPill(l)+"</div>"}
 
 /* ---------- Navigation ---------- */
-var NAV=[["dashboard","Dashboard","grid"],["leads","Leads","users"],["pipeline","Pipeline","kanban"],["clients","Clients","brief"],["invoices","Invoices","file"],["ai","AI Assistant","spark"],["settings","Settings","gear"]];
-var TITLES={dashboard:["Dashboard","Your pipeline, revenue and AI insights at a glance"],leads:["Leads","Every prospect, scored by AI"],pipeline:["Pipeline","Drag cards between stages — or use the stage menu on each card"],clients:["Clients","People you already work with"],invoices:["Invoices & Billing","Track payments and your ClientFlow plan"],ai:["AI Assistant","Follow-up drafts and next-best actions for any lead"],settings:["Settings","Workspace, members and system architecture"]};
-var view="dashboard", leadQ="", leadStage="All", leadTemp="All", aiLeadId="", aiOut=null;
+var NAV=[["dashboard","Dashboard","grid"],["leads","Leads","users"],["pipeline","Pipeline","kanban"],["clients","Clients","brief"],["invoices","Invoices","file"],["ai","AI Assistant","spark"],["knowledge","AI Knowledge","book"],["automations","Automations","zap"],["analytics","Analytics","chart"],["audit","Audit Log","list"],["settings","Settings","gear"]];
+var TITLES={dashboard:["Dashboard","Your pipeline, revenue and AI insights at a glance"],leads:["Leads","Every prospect, scored by AI"],pipeline:["Pipeline","Drag cards between stages — or use the stage menu on each card"],clients:["Clients","People you already work with"],invoices:["Invoices & Billing","Track payments and your ClientFlow plan"],ai:["AI Assistant","Follow-up drafts and next-best actions for any lead"],knowledge:["AI Knowledge","Ask questions over leads, clients, invoices and notes — answers cite their sources"],automations:["Automations","Reminders and jobs queue (simulated BullMQ-style worker)"],analytics:["Analytics","Funnel, sources, revenue and CSV exports"],audit:["Audit Log","Who did what, and when"],settings:["Settings","Workspace, members, API keys, webhooks and architecture"]};
+var view="dashboard", leadQ="", leadStage="All", leadTemp="All", aiLeadId="", aiOut=null, knowledgeOut=null, knowledgeHistory=[], auditQ="", lastApiKey="";
 
 function renderChrome(){
  var sel=$("#wsSelect");
@@ -330,7 +423,7 @@ function renderChrome(){
  $("#wsMeta").innerHTML='<span class="pill role">'+esc(ws().role)+'</span><span class="pill plan">'+esc(ws().plan)+" plan</span>";
  var open=leads().filter(function(l){return["Won","Lost"].indexOf(l.stage)<0}).length;
  var unpaid=invoices().filter(function(i){return i.status==="Sent"||i.status==="Overdue"}).length;
- var counts={leads:open,invoices:unpaid};
+ var counts={leads:open,invoices:unpaid,automations:(S.jobs||[]).filter(function(j){return j.ws===S.wsId&&j.status==="Queued"}).length};
  $("#nav").innerHTML=NAV.map(function(n){
   return '<button class="navbtn'+(view===n[0]?" on":"")+'" data-nav="'+n[0]+'" aria-current="'+(view===n[0]?"page":"false")+'">'+ic(n[2])+"<span>"+n[1]+"</span>"+(counts[n[0]]?'<span class="cnt">'+counts[n[0]]+"</span>":"")+"</button>";}).join("");
  $$("#nav .navbtn").forEach(function(b){b.onclick=function(){go(b.dataset.nav)}});
@@ -338,10 +431,13 @@ function renderChrome(){
  var add=$("#topAdd");
  if(view==="invoices"){add.innerHTML=ic("plus",17)+"<span>New invoice</span>";add.onclick=function(){invoiceModal()}}
  else if(view==="clients"){add.innerHTML=ic("plus",17)+"<span>Add client</span>";add.onclick=function(){clientModal()}}
+ else if(view==="automations"){add.innerHTML=ic("plus",17)+"<span>Queue job</span>";add.onclick=function(){var b=$("#jobType");if(b)b.focus();window.scrollTo(0,0)}}
+ else if(view==="analytics"){add.innerHTML=ic("download",17)+"<span>Export leads CSV</span>";add.onclick=function(){exportCSV("leads")}}
+ else if(view==="knowledge"){add.innerHTML=ic("spark",17)+"<span>Ask a question</span>";add.onclick=function(){var b=$("#kq");if(b)b.focus()}}
  else{add.innerHTML=ic("plus",17)+"<span>Add lead</span>";add.onclick=function(){leadModal()}}
 }
 function go(v){view=v;render();closeSide();$("#view").focus({preventScroll:true});window.scrollTo(0,0)}
-function render(){renderChrome();({dashboard:vDashboard,leads:vLeads,pipeline:vPipeline,clients:vClients,invoices:vInvoices,ai:vAI,settings:vSettings})[view]();}
+function render(){renderChrome();({dashboard:vDashboard,leads:vLeads,pipeline:vPipeline,clients:vClients,invoices:vInvoices,ai:vAI,knowledge:vKnowledge,automations:vAutomations,analytics:vAnalytics,audit:vAudit,settings:vSettings})[view]();}
 
 /* ---------- Dashboard ---------- */
 function vDashboard(){
@@ -372,6 +468,11 @@ function vDashboard(){
  +kpi("check","Revenue collected",inrShort(paid),'<span class="up">'+inrShort(due)+"</span> still to collect")
  +kpi("flame","Hot leads",String(hot.length),hot.length?hot.map(function(x){return x.l.name.split(" ")[0]}).join(", ")+" need attention":"No hot leads right now")
  +"</section>"
+ +'<section class="quick" aria-label="Phase 2 features">'
+ +'<button data-go="knowledge"><b>'+ic("book",17)+'AI Knowledge</b><span>Ask over leads, clients & invoices — with cited sources</span></button>'
+ +'<button data-go="automations"><b>'+ic("zap",17)+'Automations</b><span>Follow-up & overdue-invoice reminders queue (simulated)</span></button>'
+ +'<button data-go="analytics"><b>'+ic("chart",17)+'Analytics</b><span>Funnel, sources, collection rate & CSV export</span></button>'
+ +'<button data-go="audit"><b>'+ic("list",17)+'Audit Log</b><span>Every action, actor and timestamp</span></button></section>'
  +'<section class="grid cols2"><div class="card"><h2>Pipeline by stage</h2><p class="hint">Deal value sitting in each stage, computed live from your leads.</p><div style="margin-top:12px">'
  +STAGES.map(function(st){var inSt=ls.filter(function(l){return l.stage===st}),v=inSt.reduce(function(a,l){return a+l.value},0);
    return '<div class="bar-row"><span>'+st+" ("+inSt.length+')</span><div class="track"><div class="fill" style="width:'+Math.round(v/maxStage*100)+'%"></div></div><span class="amt">'+inrShort(v)+"</span></div>"}).join("")
@@ -513,10 +614,11 @@ function vInvoices(){
    +'<button class="iconbtn" data-deli="'+i.id+'" aria-label="Delete '+esc(i.number)+'">'+ic("trash",16)+"</button></div></td></tr>"}).join("")
   +"</tbody></table></div>"
   :'<div class="tblwrap"><div class="empty"><h3>No invoices yet</h3><p>Create your first invoice and track it to payment here.</p><button class="btn pri" id="addInv2">New invoice</button></div></div>')
- +'<h2 style="font-size:17px;margin:26px 0 4px">ClientFlow plan</h2><p class="hint" style="color:var(--mut);font-weight:650;margin:0">Demo billing — switching plans here does not charge anything.</p>'
+ +'<h2 style="font-size:17px;margin:26px 0 4px">ClientFlow plan</h2><p class="hint" style="color:var(--mut);font-weight:650;margin:0">Demo billing — Razorpay-style checkout is simulated and charges nothing. Free-plan limits are enforced in this demo.</p>'
+ +'<section class="card" style="margin-top:14px"><h2>Usage — '+esc(ws().name)+' ('+esc(ws().plan)+' plan)</h2>'+usageHTML()+'</section>'
  +'<section class="grid plans">'
- +planCard("Free","₹0","forever",["1 workspace","Up to 25 leads","Pipeline board","Basic AI scoring"],ws().plan==="Free")
- +planCard("Pro","₹999","per month",["Unlimited workspaces & leads","AI follow-up drafts + insights","Invoices & payment reminders","Roles, invites & activity log","Priority support"],ws().plan==="Pro")
+ +planCard("Free","₹0","forever",["15 leads","5 team members","10 invoices","5 AI drafts / month","Pipeline board + AI scoring"],ws().plan==="Free")
+ +planCard("Pro","₹999","per month",["Unlimited leads, members & invoices","Unlimited AI drafts + AI Knowledge Q&A","Automations queue & analytics + CSV","Audit log, API keys & webhooks","Priority support"],ws().plan==="Pro")
  +"</section>";
  var a=$("#addInv");if(a)a.onclick=function(){invoiceModal()};
  var a2=$("#addInv2");if(a2)a2.onclick=function(){invoiceModal()};
@@ -525,8 +627,11 @@ function vInvoices(){
  $$("[data-deli]").forEach(function(b){b.onclick=function(){confirmModal("Delete this invoice?","This cannot be undone.",function(){
    S.invoices=S.invoices.filter(function(x){return x.id!==b.dataset.deli});save();render();toast("Invoice deleted");})}});
  $$("[data-plan]").forEach(function(b){b.onclick=function(){
-   ws().plan=b.dataset.plan;log("Workspace switched to the <b>"+b.dataset.plan+"</b> plan (demo billing)","a");save();render();
-   toast(ws().name+" is now on the "+b.dataset.plan+" plan (demo)");}});
+   if(b.dataset.plan==="Pro"){checkoutModal();return}
+   confirmModal("Downgrade to Free?","Free limits (15 leads, 5 members, 10 invoices, 5 AI drafts/month) will apply to "+ws().name+". Demo billing — nothing is charged or refunded.",function(){
+    ws().plan="Free";webhookLog("subscription.cancelled",ws().name+" downgraded to Free (simulated)");
+    log("Workspace switched to the <b>Free</b> plan (demo billing)","a");save();render();
+    toast(ws().name+" is now on the Free plan (demo)");});}});
 }
 function planCard(name,price,per,feats,cur){
  return '<article class="card plan'+(cur?" cur":"")+'"><div style="display:flex;align-items:center;gap:9px"><h2>'+name+"</h2>"+(cur?'<span class="pill">Current plan</span>':"")+'</div>'
@@ -534,6 +639,50 @@ function planCard(name,price,per,feats,cur){
  +feats.map(function(f){return "<li>"+ic("check",16)+"<span>"+esc(f)+"</span></li>"}).join("")+"</ul>"
  +(cur?'<button class="btn" disabled style="opacity:.55">Active</button>':'<button class="btn pri" data-plan="'+name+'">Switch to '+name+" (demo)</button>")+"</article>";
 }
+
+function checkoutModal(){
+ var method="UPI";
+ function body(){
+  var fields = method==="UPI"
+   ? field("pay-upi","UPI ID (demo)",'<input class="f" id="pay-upi" value="punith@okhdfcbank" autocomplete="off">',"Enter a UPI ID like name@bank.")
+   : method==="Card"
+   ? field("pay-card","Card number (demo)",'<input class="f" id="pay-card" value="4111 1111 1111 1111" inputmode="numeric" autocomplete="off">',"Enter a 12+ digit demo card number.")
+     +'<div class="frow">'+field("pay-exp","Expiry",'<input class="f" id="pay-exp" value="12/28">',"")
+     +field("pay-cvv","CVV",'<input class="f" id="pay-cvv" value="123" inputmode="numeric">',"")+"</div>"
+   : field("pay-bank","Bank",'<select class="f" id="pay-bank"><option>HDFC Bank</option><option>ICICI Bank</option><option>State Bank of India</option><option>Axis Bank</option></select>',"");
+  openModal("<h2 id='modalTitle'>Upgrade "+esc(ws().name)+" to Pro</h2>"
+   +"<p class='hint'>Razorpay-style demo checkout · ₹999/month · <b>Simulated — no real payment is taken.</b></p>"
+   +'<div class="paymethods" role="group" aria-label="Payment method">'
+   +["UPI","Card","Netbanking"].map(function(m){return '<button type="button" class="paym'+(method===m?" on":"")+'" data-paym="'+m+'" aria-pressed="'+(method===m)+'">'+m+"</button>"}).join("")+"</div>"
+   +fields
+   +'<div class="kv"><span>Plan</span><b>ClientFlow Pro — monthly</b></div>'
+   +'<div class="kv"><span>Total today (demo)</span><b>₹999</b></div>'
+   +"<div class='mfoot'><button class='btn' id='mCancel'>Cancel</button><button class='btn pri' id='mPay'>"+ic("card",16)+"Pay ₹999 (demo)</button></div>");
+  $$("[data-paym]").forEach(function(b){b.onclick=function(){method=b.dataset.paym;body()}});
+  $("#mCancel").onclick=closeModal;
+  $("#mPay").onclick=function(){
+   var ok=true;
+   if(method==="UPI")ok=markBad("pay-upi",!/^[\w.\-]{2,}@[a-zA-Z]{2,}/.test($("#pay-upi").value.trim()));
+   if(method==="Card")ok=markBad("pay-card",$("#pay-card").value.replace(/\D/g,"").length<12);
+   if(!ok){toast("Check the payment details (demo)");return}
+   var btn=$("#mPay");btn.disabled=true;btn.innerHTML='<span class="spin"></span> Processing (simulated)…';
+   setTimeout(function(){
+    ws().plan="Pro";
+    webhookLog("payment.captured","Demo Razorpay payment via "+method+" · ₹999 · "+ws().name+" (simulated)");
+    webhookLog("subscription.activated",ws().name+" Pro subscription activated (simulated)");
+    webhookLog("invoice.paid","Pro plan invoice ₹999 marked paid (simulated)");
+    log("Workspace upgraded to <b>Pro</b> via demo "+method+" checkout — webhook payment.captured received (simulated)","g");
+    save();render();
+    openModal("<h2 id='modalTitle'>You're on Pro</h2><p class='hint'>"+esc(ws().name)+" is now on the Pro plan. This was a simulated Razorpay-style checkout — no money moved. Webhook events (payment.captured, subscription.activated, invoice.paid) were added to Settings → Webhook log.</p>"
+     +"<div class='mfoot'><button class='btn pri' id='mDone'>Done</button></div>");
+    $("#mDone").onclick=closeModal;
+    toast(ws().name+" upgraded to Pro (demo)");
+   },1200);
+  };
+ }
+ body();
+}
+
 function setInvStatus(id,status){
  var i=S.invoices.filter(function(x){return x.id===id})[0];if(!i)return;i.status=status;
  log("Invoice <b>"+esc(i.number)+"</b> ("+esc(i.client)+") marked <b>"+status+"</b>",status==="Paid"?"g":status==="Overdue"?"r":"");
@@ -561,7 +710,10 @@ function vAI(){
  +(aiOut?aiOutHTML():'<div class="empty"><h3>Your drafts will appear here</h3><p>Choose a lead on the left and hit Generate — email, WhatsApp message and next-best actions, ready to copy.</p></div>')
  +"</section></div>";
  var sel=$("#aiLead");if(sel)sel.onchange=function(){aiLeadId=sel.value;aiOut=null;vAI()};
- var g=$("#genBtn");if(g)g.onclick=function(){aiOut=generateDrafts(lead,$("#aiGoal").value,$("#aiTone").value);
+ var g=$("#genBtn");if(g)g.onclick=function(){
+   if(limitHit("aiDrafts")!==null){upgradeModal("aiDrafts");return}
+   if(!S.aiUsage)S.aiUsage={};S.aiUsage[aiMonthKey()]=(S.aiUsage[aiMonthKey()]||0)+1;
+   aiOut=generateDrafts(lead,$("#aiGoal").value,$("#aiTone").value);
    log("AI drafted a follow-up for <b>"+esc(lead.name)+"</b>","a");save();vAI();toast("Drafts generated for "+lead.name)};
  var aa=$("#aiAdd");if(aa)aa.onclick=function(){leadModal()};
  bindCopy();
@@ -610,6 +762,265 @@ function bindCopy(){
  }});
 }
 
+
+/* ---------- AI Knowledge (client-side RAG-style Q&A) ---------- */
+function knowledgeDocs(){
+ var docs=[];
+ leads().forEach(function(l){var sc=scoreLead(l);
+  docs.push({type:"Lead",title:l.name+" · "+l.company,
+   text:l.name+" ("+l.company+") is at "+l.stage+" stage, deal value "+inr(l.value)+", source "+l.source+", AI score "+sc.score+" ("+sc.temp+"), last contact "+ago(l.lastTouch)+". Notes: "+(l.notes||"none")});});
+ clients().forEach(function(c){
+  docs.push({type:"Client",title:c.name+" · "+c.company,
+   text:c.name+" ("+c.company+") has been a client since "+fmtDate(c.since)+" with "+c.projects+" project(s). Email "+c.email+"."});});
+ invoices().forEach(function(i){
+  docs.push({type:"Invoice",title:i.number+" · "+i.client,
+   text:"Invoice "+i.number+" for "+i.client+": "+i.desc+", "+inr(i.amount)+", status "+i.status+", issued "+fmtDate(i.issued)+", due "+fmtDate(i.due)+"."});});
+ acts().slice(0,12).forEach(function(a){
+  docs.push({type:"Activity",title:"Activity · "+ago(a.ts),text:a.text.replace(/<[^>]*>/g,"")+" ("+ago(a.ts)+")"});});
+ return docs;
+}
+function knowledgeAsk(q){
+ var docs=knowledgeDocs(),low=q.toLowerCase();
+ var stop={the:1,a:1,an:1,is:1,are:1,what:1,which:1,who:1,how:1,much:1,many:1,me:1,show:1,tell:1,about:1,our:1,in:1,of:1,to:1,for:1,and:1,do:1,we:1,have:1};
+ var tokens=low.replace(/[^a-z0-9₹ ]/g," ").split(/\s+/).filter(function(t){return t.length>2&&!stop[t]});
+ var sources=[];
+ function cite(doc){var i=sources.indexOf(doc);if(i<0){sources.push(doc);i=sources.length-1}return " ["+(i+1)+"]"}
+ function docFor(pred){return docs.filter(pred)[0]}
+ var lines=[],ls=leads(),ivs=invoices();
+ var open=ls.filter(function(l){return["Won","Lost"].indexOf(l.stage)<0});
+ var overdue=ivs.filter(function(i){return i.status==="Overdue"});
+ var outstanding=ivs.filter(function(i){return i.status==="Sent"||i.status==="Overdue"});
+ var paid=ivs.filter(function(i){return i.status==="Paid"});
+ var hot=open.map(function(l){return{l:l,sc:scoreLead(l)}}).filter(function(x){return x.sc.temp==="Hot"}).sort(function(a,b){return b.sc.score-a.sc.score});
+ var stale=open.filter(function(l){return(Date.now()-l.lastTouch)/864e5>=6});
+ var won=ls.filter(function(l){return l.stage==="Won"}),lost=ls.filter(function(l){return l.stage==="Lost"});
+ var pipe=open.reduce(function(a,l){return a+l.value},0);
+ // specific entity match
+ var entity=ls.filter(function(l){return low.indexOf(l.name.split(" ")[0].toLowerCase())>-1||low.indexOf(l.company.toLowerCase())>-1})[0];
+ var entityClient=clients().filter(function(c){return low.indexOf(c.company.toLowerCase())>-1||low.indexOf(c.name.split(" ")[0].toLowerCase())>-1})[0];
+ if(entity){var sc=scoreLead(entity),d=docFor(function(x){return x.title.indexOf(entity.name)>-1});
+  lines.push(entity.name+" ("+entity.company+") is at "+entity.stage+" stage with a "+inr(entity.value)+" deal, AI score "+sc.score+" ("+sc.temp+"), last contact "+ago(entity.lastTouch)+"."+(d?cite(d):""));
+  if(entity.notes)lines.push("Notes say: "+entity.notes+(d?cite(d):""));
+  lines.push("Why this score: "+sc.reasons.join("; ")+".");}
+ else if(entityClient){var dc=docFor(function(x){return x.title.indexOf(entityClient.name)>-1});
+  var cb=ivs.filter(function(i){return i.client===entityClient.company});
+  lines.push(entityClient.name+" ("+entityClient.company+") has been a client since "+fmtDate(entityClient.since)+" with "+entityClient.projects+" project(s)."+(dc?cite(dc):""));
+  if(cb.length)lines.push("Invoices for "+entityClient.company+": "+cb.map(function(i){return i.number+" "+inr(i.amount)+" ("+i.status+")"}).join(", ")+".");}
+ if(/overdue|unpaid|pending payment|owe/.test(low)){
+  if(overdue.length){lines.push(overdue.length+" invoice(s) are overdue, totalling "+inr(overdue.reduce(function(a,i){return a+i.amount},0))+":");
+   overdue.forEach(function(i){var d=docFor(function(x){return x.title.indexOf(i.number)>-1});
+    lines.push("• "+i.number+" — "+i.client+", "+inr(i.amount)+", due "+fmtDate(i.due)+" ("+i.desc+")."+(d?cite(d):""));});
+   lines.push("Next step: queue an overdue-invoice reminder in Automations.");}
+  else lines.push("No invoices are overdue right now. Outstanding (sent) total is "+inr(outstanding.reduce(function(a,i){return a+i.amount},0))+".");
+ }
+ if(/hot|best lead|top lead|chase|priority|follow.?up first/.test(low)){
+  if(hot.length){var t=hot[0],d2=docFor(function(x){return x.title.indexOf(t.l.name)>-1});
+   lines.push("Chase "+t.l.name+" ("+t.l.company+") first — "+t.sc.score+"/100, "+inr(t.l.value)+" at "+t.l.stage+" stage. "+t.sc.reasons.join("; ")+"."+(d2?cite(d2):""));
+   if(hot.length>1)lines.push("Other hot leads: "+hot.slice(1).map(function(x){return x.l.name+" ("+x.sc.score+")"}).join(", ")+".");}
+  else{var best=open.map(function(l){return{l:l,sc:scoreLead(l)}}).sort(function(a,b){return b.sc.score-a.sc.score})[0];
+   lines.push(best?("No hot leads right now. Highest scoring open lead is "+best.l.name+" ("+best.l.company+") at "+best.sc.score+"/100 ("+best.sc.temp+")."):"No open leads right now.");}
+ }
+ if(/pipeline|deal value|revenue forecast|worth/.test(low)){
+  lines.push("Open pipeline is "+inr(pipe)+" across "+open.length+" active leads (average "+inr(open.length?Math.round(pipe/open.length):0)+").");
+  STAGES.forEach(function(st){var inSt=ls.filter(function(l){return l.stage===st});
+   if(inSt.length)lines.push("• "+st+": "+inSt.length+" lead(s), "+inr(inSt.reduce(function(a,l){return a+l.value},0))+".");});
+ }
+ if(/won|lost|conversion|win rate|closed/.test(low)){
+  var closed=won.length+lost.length;
+  lines.push(won.length+" deal(s) won ("+inr(won.reduce(function(a,l){return a+l.value},0))+") and "+lost.length+" lost — win rate "+(closed?Math.round(won.length/closed*100):0)+"%.");
+  won.forEach(function(l){var d=docFor(function(x){return x.title.indexOf(l.name)>-1});
+   lines.push("• Won: "+l.name+" ("+l.company+"), "+inr(l.value)+", via "+l.source+"."+(d?cite(d):""));});
+ }
+ if(/quiet|stale|no contact|inactive|going cold/.test(low)){
+  lines.push(stale.length?(stale.length+" lead(s) have had no contact in 6+ days: "+stale.map(function(l){return l.name+" ("+ago(l.lastTouch)+")"}).join(", ")+". Draft re-engagement messages in the AI Assistant.")
+   :"No open leads are going quiet — everyone has been touched within 6 days.");
+ }
+ if(/collected|paid|revenue|income|earned/.test(low)&&!/overdue/.test(low)){
+  lines.push("Collected so far: "+inr(paid.reduce(function(a,i){return a+i.amount},0))+" from "+paid.length+" paid invoice(s). Still outstanding: "+inr(outstanding.reduce(function(a,i){return a+i.amount},0))+".");
+ }
+ if(/client/.test(low)&&!entityClient&&!entity){
+  lines.push(clients().length+" clients in "+ws().name+": "+clients().map(function(c){return c.name+" ("+c.company+")"}).join(", ")+".");
+ }
+ if(/source|channel|referral|where.*lead/.test(low)){
+  var bySrc={};ls.forEach(function(l){bySrc[l.source]=(bySrc[l.source]||0)+1});
+  lines.push("Leads by source: "+Object.keys(bySrc).sort(function(a,b){return bySrc[b]-bySrc[a]}).map(function(k){return k+" "+bySrc[k]}).join(", ")+".");
+ }
+ if(!lines.length){
+  lines.push("In "+ws().name+": "+open.length+" open leads worth "+inr(pipe)+", "+hot.length+" hot, "+overdue.length+" overdue invoice(s) totalling "+inr(overdue.reduce(function(a,i){return a+i.amount},0))+", and "+clients().length+" clients.");
+  lines.push("Closest matches from your workspace data are cited below — try asking about overdue invoices, hot leads, pipeline value, or a specific person/company.");
+ }
+ // retrieval: rank docs by token overlap, append top matches not already cited
+ var ranked=docs.map(function(d){var t=(d.title+" "+d.text).toLowerCase(),score=0;
+   tokens.forEach(function(tok){if(t.indexOf(tok)>-1)score+=t.indexOf(tok)<40?3:1});
+   if(/overdue/.test(low)&&/status Overdue/.test(d.text))score+=6;
+   return{d:d,score:score}}).filter(function(x){return x.score>0}).sort(function(a,b){return b.score-a.score});
+ ranked.forEach(function(x){if(sources.length<5&&sources.indexOf(x.d)<0)sources.push(x.d)});
+ if(!sources.length)sources=docs.slice(0,3);
+ return{question:q,answer:lines.join("\n"),sources:sources};
+}
+function vKnowledge(){
+ var examples=["Which invoices are overdue?","Who is my hottest lead and why?","What is my open pipeline worth by stage?",
+  "Which leads are going quiet?","What is our win rate and which deals did we win?","Tell me about Priya Sharma"];
+ $("#view").innerHTML='<section class="card"><h2>Ask your workspace</h2>'
+ +'<p class="hint" style="max-width:820px;line-height:1.6">RAG-style Q&amp;A over this workspace\'s leads, clients, invoices, notes and activity. Retrieval and answer composition run entirely in your browser over the demo data — every answer cites the records it used. In production this maps to embeddings + pgvector retrieval with an LLM composing the answer.</p>'
+ +'<form id="kForm" style="margin-top:16px"><div class="toolbar" style="margin:0"><div class="search">'+ic("search",18)
+ +'<input id="kq" type="search" placeholder="e.g. Which invoices are overdue?" aria-label="Ask a question about your workspace" value="'+esc(knowledgeOut?knowledgeOut.question:"")+'"></div>'
+ +'<button class="btn pri" type="submit">'+ic("spark",16)+"Ask</button></div></form>"
+ +'<div class="chips">'+examples.map(function(e){return '<button class="chip" data-kex="'+esc(e)+'">'+esc(e)+"</button>"}).join("")+"</div>"
+ +'<div id="kResult" aria-live="polite">'
+ +(knowledgeOut?knowledgeHTML(knowledgeOut):'<div class="empty"><h3>No question yet</h3><p>Pick an example above or type your own — try naming a lead or company.</p></div>')
+ +"</div></section>"
+ +(knowledgeHistory.length>1?'<section class="card" style="margin-top:16px"><h2>Earlier questions</h2><div style="margin-top:8px">'
+   +knowledgeHistory.slice(1,6).map(function(h,i){return '<div class="act"><span class="dot"></span><div><b>'+esc(h.question)+'</b><br><span>'+esc(h.answer.split("\n")[0])+'</span></div><button class="btn sm" data-khist="'+(i+1)+'">View</button></div>'}).join("")+"</div></section>":"");
+ function ask(q){q=(q||"").trim();if(!q){toast("Type a question first");return}
+  knowledgeOut=knowledgeAsk(q);knowledgeHistory.unshift(knowledgeOut);
+  log("AI Knowledge answered: “"+esc(q.slice(0,80))+"” with "+knowledgeOut.sources.length+" cited sources","a");
+  save();vKnowledge();}
+ $("#kForm").onsubmit=function(e){e.preventDefault();ask($("#kq").value)};
+ $$("[data-kex]").forEach(function(b){b.onclick=function(){ask(b.dataset.kex)}});
+ $$("[data-khist]").forEach(function(b){b.onclick=function(){knowledgeOut=knowledgeHistory[Number(b.dataset.khist)];vKnowledge()}});
+}
+function knowledgeHTML(k){
+ return '<div class="drafthead"><h3>Answer</h3><span class="pill">'+k.sources.length+' sources cited</span></div>'
+ +'<div class="answer">'+esc(k.answer)+"</div>"
+ +'<div class="drafthead"><h3>Sources</h3></div>'
+ +k.sources.map(function(d,i){return '<div class="src"><span class="n">'+(i+1)+"</span><b>"+esc(d.type)+" — "+esc(d.title)+"</b><p>"+esc(d.text)+"</p></div>"}).join("");
+}
+
+/* ---------- Automations queue (simulated worker) ---------- */
+function jobs(){return (S.jobs||[]).filter(function(j){return j.ws===S.wsId}).sort(function(a,b){return b.created-a.created})}
+function jobDetail(type){
+ if(type==="Overdue invoice reminder"){var o=invoices().filter(function(i){return i.status==="Overdue"})[0];
+  return o?("Send payment reminder for "+o.number+" · "+o.client+" · "+inr(o.amount)):"Send reminders for any overdue invoices (none right now)";}
+ if(type==="Lead follow-up reminder"){var st=leads().filter(function(l){return["Won","Lost"].indexOf(l.stage)<0}).sort(function(a,b){return a.lastTouch-b.lastTouch})[0];
+  return st?("Follow up with "+st.name+" ("+st.company+") — last contact "+ago(st.lastTouch)):"Follow up with the quietest open lead";}
+ if(type==="AI lead scoring batch")return "Re-score all open leads with the latest activity signals";
+ return "Summarise pipeline, hot leads and overdue invoices for the team";
+}
+function runJob(id){
+ var j=(S.jobs||[]).filter(function(x){return x.id===id})[0];if(!j||j.status==="Running")return;
+ j.status="Running";j.result="Worker picked up the job (simulated)…";save();if(view==="automations")vAutomations();
+ setTimeout(function(){
+  j.status="Completed";j.runAt=Date.now();
+  j.result=j.type==="AI lead scoring batch"
+    ? leads().filter(function(l){return["Won","Lost"].indexOf(l.stage)<0}).length+" open leads re-scored (simulated worker)"
+    : j.type==="Weekly pipeline digest" ? "Digest generated (simulated email)"
+    : "Reminder delivered in-app (simulated — no real email sent)";
+  log("Automation completed: <b>"+esc(j.type)+"</b> — "+esc(j.result),"g");
+  save();renderChrome();if(view==="automations")vAutomations();
+  toast("Automation completed: "+j.type);
+ },1400);
+}
+function vAutomations(){
+ var js=jobs(),queued=js.filter(function(j){return j.status==="Queued"});
+ $("#view").innerHTML='<section class="card"><h2>Queue a job</h2>'
+ +'<p class="hint" style="max-width:820px;line-height:1.6">Simulated BullMQ-style worker: jobs are queued, picked up and completed in your browser with honest labels — no real email is sent. In production this is Redis + BullMQ with retry/backoff and a dead-letter queue.</p>'
+ +'<form id="jobForm" style="margin-top:16px"><div class="toolbar" style="margin:0">'
+ +'<select class="f" id="jobType" aria-label="Automation type" style="flex:1;min-width:220px">'
+ +["Lead follow-up reminder","Overdue invoice reminder","AI lead scoring batch","Weekly pipeline digest"].map(function(t){return "<option>"+t+"</option>"}).join("")+"</select>"
+ +'<button class="btn pri" type="submit">'+ic("plus",16)+"Queue job</button>"
+ +(queued.length?'<button class="btn" type="button" id="runAll">'+ic("play",15)+"Run all queued ("+queued.length+")</button>":"")
+ +"</div></form></section>"
+ +'<section class="card" style="margin-top:16px"><h2>Job queue — '+esc(ws().name)+'</h2><p class="hint">'+js.length+' job(s) · '+queued.length+' queued</p><div style="margin-top:10px">'
+ +(js.length?js.map(function(j){
+   return '<div class="act"><span class="dot '+(j.status==="Completed"?"g":j.status==="Failed"?"r":j.status==="Running"?"a":"")+'"></span>'
+   +'<div style="flex:1;min-width:0"><b>'+esc(j.type)+'</b> <span class="pill '+j.status.toLowerCase()+'">'+j.status+'</span><br><span>'+esc(j.detail)+'</span>'
+   +(j.result?'<br><span>'+esc(j.result)+"</span>":"")+"</div>"
+   +"<time>"+ago(j.created)+"</time>"
+   +(j.status==="Queued"?'<button class="btn sm pri" data-run="'+j.id+'">Run now</button>'
+     :j.status==="Failed"?'<button class="btn sm" data-run="'+j.id+'">Retry</button>'
+     :j.status==="Running"?'<span class="pill running">Running…</span>':"")
+   +"</div>"}).join("")
+  :'<p class="hint" style="padding:14px 0">No jobs yet — queue your first automation above.</p>')
+ +"</div></section>";
+ $("#jobForm").onsubmit=function(e){e.preventDefault();var t=$("#jobType").value;
+  if(!Array.isArray(S.jobs))S.jobs=[];
+  S.jobs.unshift({id:uid(),ws:S.wsId,type:t,detail:jobDetail(t),status:"Queued",created:Date.now(),runAt:null,result:""});
+  log("Automation queued: <b>"+esc(t)+"</b>","a");save();render();toast(t+" queued (simulated worker)");};
+ var ra=$("#runAll");if(ra)ra.onclick=function(){queued.forEach(function(j,i){setTimeout(function(){runJob(j.id)},i*500)})};
+ $$("[data-run]").forEach(function(b){b.onclick=function(){runJob(b.dataset.run)}});
+}
+
+/* ---------- Analytics + CSV ---------- */
+function csvCell(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function download(name,text,type){
+ var blob=new Blob([text],{type:type||"text/csv"}),url=URL.createObjectURL(blob);
+ var a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(url)},800);
+}
+function exportCSV(kind){
+ var rows=[],name="clientflow-"+kind+"-"+ws().id+".csv";
+ if(kind==="leads"){rows=[["Name","Company","Email","Phone","Stage","Value (INR)","Source","AI score","Temperature","Last contact"]];
+  leads().forEach(function(l){var sc=scoreLead(l);rows.push([l.name,l.company,l.email,l.phone,l.stage,l.value,l.source,sc.score,sc.temp,fmtDate(l.lastTouch)])});}
+ else if(kind==="invoices"){rows=[["Number","Client","Description","Amount (INR)","Status","Issued","Due"]];
+  invoices().forEach(function(i){rows.push([i.number,i.client,i.desc,i.amount,i.status,fmtDate(i.issued),fmtDate(i.due)])});}
+ else{rows=[["Name","Company","Email","Phone","Client since","Projects"]];
+  clients().forEach(function(c){rows.push([c.name,c.company,c.email,c.phone,fmtDate(c.since),c.projects])});}
+ download(name,rows.map(function(r){return r.map(csvCell).join(",")}).join("\n"));
+ log("Exported <b>"+kind+"</b> CSV ("+(rows.length-1)+" rows)","");save();
+ toast(kind.charAt(0).toUpperCase()+kind.slice(1)+" CSV downloaded");
+}
+function vAnalytics(){
+ var ls=leads(),ivs=invoices();
+ var won=ls.filter(function(l){return l.stage==="Won"}),lost=ls.filter(function(l){return l.stage==="Lost"});
+ var open=ls.filter(function(l){return["Won","Lost"].indexOf(l.stage)<0});
+ var paid=ivs.filter(function(i){return i.status==="Paid"});
+ var billed=ivs.filter(function(i){return i.status!=="Draft"});
+ var collRate=billed.length?Math.round(paid.reduce(function(a,i){return a+i.amount},0)/Math.max(1,billed.reduce(function(a,i){return a+i.amount},0))*100):0;
+ var winRate=(won.length+lost.length)?Math.round(won.length/(won.length+lost.length)*100):0;
+ var avgDeal=open.length?Math.round(open.reduce(function(a,l){return a+l.value},0)/open.length):0;
+ var maxStage=Math.max.apply(null,STAGES.map(function(st){return ls.filter(function(l){return l.stage===st}).length}).concat([1]));
+ var srcs={};ls.forEach(function(l){if(!srcs[l.source])srcs[l.source]={n:0,w:0,v:0};srcs[l.source].n++;srcs[l.source].v+=l.value;if(l.stage==="Won")srcs[l.source].w++});
+ var maxSrc=Math.max.apply(null,Object.keys(srcs).map(function(k){return srcs[k].n}).concat([1]));
+ var byClient={};paid.forEach(function(i){byClient[i.client]=(byClient[i.client]||0)+i.amount});
+ var maxClient=Math.max.apply(null,Object.keys(byClient).map(function(k){return byClient[k]}).concat([1]));
+ $("#view").innerHTML=
+ '<section class="grid kpis">'
+ +kpi("target","Win rate",winRate+"%",won.length+" won · "+lost.length+" lost")
+ +kpi("money","Collection rate",collRate+"%",inrShort(paid.reduce(function(a,i){return a+i.amount},0))+" collected of "+inrShort(billed.reduce(function(a,i){return a+i.amount},0))+" billed")
+ +kpi("trend","Avg open deal",inrShort(avgDeal),open.length+" open leads")
+ +kpi("users","Total leads",String(ls.length),clients().length+" clients in "+esc(ws().name))
+ +"</section>"
+ +'<div class="toolbar" style="margin-top:18px"><h2 style="font-size:17px">Exports</h2><div style="flex:1"></div>'
+ +'<button class="btn" data-csv="leads">'+ic("download",15)+"Leads CSV</button>"
+ +'<button class="btn" data-csv="invoices">'+ic("download",15)+"Invoices CSV</button>"
+ +'<button class="btn" data-csv="clients">'+ic("download",15)+"Clients CSV</button></div>"
+ +'<section class="grid cols2b" style="margin-top:0"><div class="card"><h2>Conversion funnel</h2><p class="hint">Leads currently in each stage.</p><div style="margin-top:12px">'
+ +STAGES.map(function(st){var n=ls.filter(function(l){return l.stage===st}).length;
+   return '<div class="bar-row"><span>'+st+'</span><div class="track"><div class="fill" style="width:'+Math.round(n/maxStage*100)+'%"></div></div><span class="amt">'+n+" lead"+(n===1?"":"s")+"</span></div>"}).join("")
+ +'</div></div><div class="card"><h2>Leads by source</h2><p class="hint">Volume, wins and total deal value per channel.</p><div style="margin-top:12px">'
+ +(Object.keys(srcs).length?Object.keys(srcs).sort(function(a,b){return srcs[b].n-srcs[a].n}).map(function(k){
+   return '<div class="bar-row"><span>'+esc(k)+'</span><div class="track"><div class="fill" style="width:'+Math.round(srcs[k].n/maxSrc*100)+'%"></div></div><span class="amt">'+srcs[k].n+" · "+srcs[k].w+" won</span></div>"}).join("")
+  :'<p class="hint">No leads yet.</p>')
+ +'</div></div></section>'
+ +'<section class="grid cols2b"><div class="card"><h2>Revenue by client</h2><p class="hint">Paid invoices only.</p><div style="margin-top:12px">'
+ +(Object.keys(byClient).length?Object.keys(byClient).sort(function(a,b){return byClient[b]-byClient[a]}).map(function(k){
+   return '<div class="bar-row"><span>'+esc(k)+'</span><div class="track"><div class="fill" style="width:'+Math.round(byClient[k]/maxClient*100)+'%"></div></div><span class="amt">'+inrShort(byClient[k])+"</span></div>"}).join("")
+  :'<p class="hint">No paid invoices yet.</p>')
+ +'</div></div><div class="card"><h2>Invoice health</h2><p class="hint">Counts and value by status.</p><div style="margin-top:12px">'
+ +["Draft","Sent","Paid","Overdue"].map(function(st){var inSt=ivs.filter(function(i){return i.status===st});
+   return '<div class="bar-row"><span><span class="pill '+st.toLowerCase()+'">'+st+'</span></span><div class="track"><div class="fill" style="width:'+(ivs.length?Math.round(inSt.length/ivs.length*100):0)+'%"></div></div><span class="amt">'+inSt.length+" · "+inrShort(inSt.reduce(function(a,i){return a+i.amount},0))+"</span></div>"}).join("")
+ +"</div></div></section>";
+ $$("[data-csv]").forEach(function(b){b.onclick=function(){exportCSV(b.dataset.csv)}});
+}
+
+/* ---------- Audit log ---------- */
+function vAudit(){
+ var rows=(S.audit||[]).filter(function(a){return a.ws===S.wsId})
+  .filter(function(a){return !auditQ||(a.actor+" "+a.action).toLowerCase().indexOf(auditQ.toLowerCase())>-1})
+  .sort(function(a,b){return b.ts-a.ts});
+ $("#view").innerHTML='<div class="toolbar"><div class="search">'+ic("search",18)
+ +'<input id="aq" type="search" placeholder="Filter by actor or action…" value="'+esc(auditQ)+'" aria-label="Filter audit log"></div>'
+ +'<div style="font-weight:700;color:var(--mut)">'+rows.length+" entries · "+esc(ws().name)+"</div></div>"
+ +(rows.length?'<div class="tblwrap"><table><thead><tr><th>When</th><th>Actor</th><th>Action</th></tr></thead><tbody>'
+  +rows.map(function(a){return "<tr><td data-l='When'>"+fmtDate(a.ts)+"<div style='color:var(--mut);font-size:12px;font-weight:650'>"+new Date(a.ts).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})+" · "+ago(a.ts)+"</div></td>"
+   +"<td data-l='Actor'><div class='who'><div class='av2' style='background:"+avColor(a.actor)+"'>"+initials(a.actor)+"</div><b>"+esc(a.actor)+"</b></div></td>"
+   +"<td data-l='Action'>"+esc(a.action)+"</td></tr>"}).join("")
+  +"</tbody></table></div>"
+  :'<div class="tblwrap"><div class="empty"><h3>No audit entries match</h3><p>Actions you take in this workspace — leads, invoices, billing, automations — are recorded here.</p></div></div>');
+ $("#aq").oninput=function(e){auditQ=e.target.value;var pos=e.target.selectionStart;vAudit();var i=$("#aq");i.focus();i.setSelectionRange(pos,pos)};
+}
+
 /* ---------- Settings ---------- */
 function vSettings(){
  var w=ws();
@@ -628,6 +1039,36 @@ function vSettings(){
  +S.workspaces.map(function(x){return '<div class="member"><div class="av2" style="background:'+avColor(x.name)+'">'+initials(x.name)+'</div><div><b>'+esc(x.name)+'</b><div style="color:var(--mut);font-size:12.5px;font-weight:650">You are '+esc(x.role)+" · "+esc(x.plan)+" plan · "+x.members.length+" members</div></div>"
    +(x.id===S.wsId?'<span class="pill" style="margin-left:auto">Active</span>':'<button class="btn sm" style="margin-left:auto" data-switch="'+x.id+'">Switch</button>')+"</div>"}).join("")
  +"</div></section></div>"
+
+ +'<section class="card" style="margin-top:16px"><h2>Plan usage & limits</h2><p class="hint">'+esc(w.name)+' is on the <b>'+esc(w.plan)+'</b> plan. Free limits are enforced across leads, members, invoices and AI drafts.</p>'
+ +usageHTML()
+ +(w.plan==="Free"?'<button class="btn pri" id="upgradeBtn">'+ic("zap",16)+'Upgrade to Pro — ₹999/mo (demo checkout)</button>'
+   :'<button class="btn" data-go2="invoices">Manage billing</button>')
+ +'</section>'
+ +'<section class="card" style="margin-top:16px"><h2>Roles & permissions</h2><p class="hint">Enforced in the data layer in production — not just hidden buttons.</p>'
+ +'<div class="matrix" style="margin-top:12px"><table><thead><tr><th>Permission</th><th>Owner</th><th>Admin</th><th>Member</th></tr></thead><tbody>'
+ +[["View dashboard, leads & pipeline",1,1,1],["Create / edit leads & clients",1,1,1],["Move deals & generate AI drafts",1,1,1],
+   ["Create invoices & mark paid",1,1,0],["Invite & remove members",1,1,0],["Manage API keys & webhooks",1,1,0],
+   ["Billing & plan changes",1,0,0],["Delete workspace",1,0,0]].map(function(r){
+   return "<tr><td><b>"+r[0]+"</b></td>"+r.slice(1).map(function(v){return '<td class="'+(v?"yes":"no")+'" aria-label="'+(v?"Allowed":"Not allowed")+'">'+(v?"✓":"—")+"</td>"}).join("")+"</tr>"}).join("")
+ +"</tbody></table></div></section>"
+ +'<section class="grid cols2b"><div class="card"><h2>API keys</h2><p class="hint">Demo keys for this workspace. A new key is shown once — only its prefix is kept.</p><div style="margin-top:10px">'
+ +((S.apiKeys||[]).filter(function(k){return k.ws===S.wsId}).length
+   ?(S.apiKeys||[]).filter(function(k){return k.ws===S.wsId}).map(function(k){
+     return '<div class="member"><div class="icobox">'+ic("key",17)+'</div><div><b>'+esc(k.name)+'</b>'
+     +'<div style="color:var(--mut);font-size:12.5px;font-weight:650">'+esc(k.prefix)+'•••••••• · created '+fmtDate(k.created)
+     +(k.lastUsed?" · last used "+ago(k.lastUsed):" · never used")+(k.revoked?" · revoked":"")+"</div></div>"
+     +(k.revoked?'<span class="pill overdue" style="margin-left:auto">Revoked</span>'
+       :'<button class="btn sm danger" style="margin-left:auto" data-revoke="'+k.id+'">Revoke</button>')+"</div>"}).join("")
+   :'<p class="hint" style="padding:10px 0">No API keys yet.</p>')
+ +'</div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px"><button class="btn pri" id="newKeyBtn">'+ic("key",16)+'Generate API key</button></div>'
+ +(lastApiKey?'<p class="hint" style="margin-top:14px">Copy your new key now — it will not be shown again:</p><code class="key" id="newKeyVal">'+esc(lastApiKey)+'</code><button class="btn sm" id="copyKeyBtn">'+ic("copy",15)+'Copy key</button>':"")
+ +'</div><div class="card"><h2>Webhook log</h2><p class="hint">Signed webhook deliveries (simulated in this demo), newest first.</p><div style="margin-top:10px">'
+ +((S.webhooks||[]).filter(function(x){return x.ws===S.wsId}).length
+   ?(S.webhooks||[]).filter(function(x){return x.ws===S.wsId}).slice(0,8).map(function(x){
+     return '<div class="act"><span class="dot g"></span><div style="flex:1;min-width:0"><b>'+esc(x.event)+'</b><br><span>'+esc(x.detail)+'</span><br><span>'+esc(x.status)+"</span></div><time>"+ago(x.ts)+"</time></div>"}).join("")
+   :'<p class="hint" style="padding:10px 0">No webhook events yet — upgrade the plan or mark an invoice paid.</p>')
+ +"</div></div></section>"
  +'<section class="card" style="margin-top:16px"><h2>System architecture</h2>'
  +'<p class="hint" style="max-width:820px;line-height:1.6">ClientFlow is designed and built by <b>Sai Punith K R</b>, a full-stack developer (React / Next.js / TypeScript on the front, Node.js + PostgreSQL behind it) who ships AI-integrated SaaS end to end — data model, APIs, auth, billing, background jobs and the interface you are using now.</p>'
  +'<div class="grid arch">'
@@ -639,19 +1080,52 @@ function vSettings(){
  +arch("refresh","Jobs & webhooks","Redis + BullMQ queues for reminders and digests. Signed webhooks for Razorpay/Stripe billing events, with idempotent handlers.")
  +"</div>"
  +'<div class="tags">'+["Next.js","TypeScript","Node.js","PostgreSQL","Prisma","Redis","BullMQ","Razorpay","Stripe","LLM APIs","RAG / pgvector","Playwright","Jest","GitHub Actions","Vercel"].map(function(t){return '<span class="tag">'+t+"</span>"}).join("")+"</div>"
+ +'<div style="margin-top:16px"><button class="btn" id="readmeBtn">'+ic("download",16)+'Download README.md</button></div>'
  +'<p class="hint" style="margin-top:16px;line-height:1.6">Quality bar: unit tests for scoring and billing logic, Playwright end-to-end tests for the lead → pipeline → invoice flow, Sentry error tracking, and preview deployments on every pull request.</p></section>';
  $("#saveWs").onclick=function(){var v=$("#wsName").value.trim();if(!v){toast("Workspace name cannot be empty");return}
   w.name=v;save();render();toast("Workspace renamed to "+v)};
  $("#inviteForm").onsubmit=function(e){e.preventDefault();var em=$("#invEmail").value.trim(),f=$("#invEmail").closest(".field");
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){f.classList.add("bad");$("#invEmail").focus();return}
   f.classList.remove("bad");
+  if(limitHit("members")!==null){upgradeModal("members");return}
   var nm=em.split("@")[0].replace(/[._-]+/g," ").replace(/\b\w/g,function(c){return c.toUpperCase()});
   w.members.push({name:nm,email:em,role:$("#invRole").value});
   log("Invited <b>"+esc(em)+"</b> as "+$("#invRole").value,"a");save();render();toast("Invite sent to "+em+" (demo)")};
  $("#resetBtn").onclick=function(){confirmModal("Reset demo data?","Both workspaces return to the original seeded demo. Anything you added will be removed.",function(){
-  S=seed();aiLeadId="";aiOut=null;leadQ="";leadStage="All";leadTemp="All";save();go("dashboard");toast("Demo data restored")})};
- $$("[data-switch]").forEach(function(b){b.onclick=function(){S.wsId=b.dataset.switch;aiLeadId="";aiOut=null;save();render();toast("Switched to "+ws().name)}});
+  S=seed();aiLeadId="";aiOut=null;knowledgeOut=null;knowledgeHistory=[];lastApiKey="";leadQ="";leadStage="All";leadTemp="All";save();go("dashboard");toast("Demo data restored")})};
+ $$("[data-switch]").forEach(function(b){b.onclick=function(){S.wsId=b.dataset.switch;aiLeadId="";aiOut=null;knowledgeOut=null;lastApiKey="";save();render();toast("Switched to "+ws().name)}});
  $$("[data-go2]").forEach(function(b){b.onclick=function(){go(b.dataset.go2)}});
+ var ub=$("#upgradeBtn");if(ub)ub.onclick=function(){checkoutModal()};
+ var nkb=$("#newKeyBtn");if(nkb)nkb.onclick=function(){
+  var raw="cf_live_"+Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,10);
+  lastApiKey=raw;
+  if(!Array.isArray(S.apiKeys))S.apiKeys=[];
+  S.apiKeys.unshift({id:uid(),ws:S.wsId,name:"API key "+new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short"}),prefix:raw.slice(0,12),created:Date.now(),lastUsed:null,revoked:false});
+  log("API key generated ("+raw.slice(0,12)+"••••) — shown once","a");save();render();toast("API key generated — copy it now");};
+ var ckb=$("#copyKeyBtn");if(ckb)ckb.onclick=function(){
+  function done(){toast("API key copied")}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(lastApiKey).then(done,function(){toast("Select the key and copy manually")});
+  else toast("Select the key and copy manually");};
+ $$("[data-revoke]").forEach(function(b){b.onclick=function(){
+  var k=(S.apiKeys||[]).filter(function(x){return x.id===b.dataset.revoke})[0];if(!k)return;
+  confirmModal("Revoke this API key?","Any integration using "+k.prefix+"•••• will stop working. This cannot be undone.",function(){
+   k.revoked=true;lastApiKey="";log("API key "+esc(k.prefix)+"•••• revoked","r");save();render();toast("API key revoked")});}});
+ var rb=$("#readmeBtn");if(rb)rb.onclick=function(){
+  var md="# ClientFlow — AI CRM (Phase 2)\n\nMulti-tenant AI CRM for agencies and freelancers, built by Sai Punith K R.\n\n"
+   +"## Features\n- Leads with AI scoring, drag-and-drop pipeline, clients and invoices\n"
+   +"- AI follow-up drafts (email + WhatsApp) and next-best actions\n"
+   +"- AI Knowledge: RAG-style Q&A over leads/clients/invoices/notes with cited sources (client-side in this demo)\n"
+   +"- Automations: follow-up and overdue-invoice reminders queue (simulated BullMQ-style worker)\n"
+   +"- Analytics with funnel, sources, collection rate and CSV export\n"
+   +"- Audit log, roles/permissions matrix, API keys (shown once) and webhook log\n"
+   +"- Razorpay-style demo checkout with Free-plan limits enforced (15 leads, 5 members, 10 invoices, 5 AI drafts/month)\n\n"
+   +"## Demo notes\nSingle self-contained index.html. Data persists in localStorage per browser. "
+   +"Billing, email delivery, webhooks and the job worker are simulated and labelled as such; "
+   +"real auth, payments and email need provider accounts/keys in a production deployment.\n\n"
+   +"## Production architecture\nNext.js + TypeScript frontend, Node.js REST APIs, PostgreSQL via Prisma "
+   +"(workspace_id tenant scoping), Auth.js + RBAC, Redis + BullMQ queues, signed Razorpay/Stripe webhooks, "
+   +"LLM APIs with pgvector RAG, Playwright/Jest tests, GitHub Actions CI, Vercel deploys.\n";
+  download("README.md",md,"text/markdown");toast("README.md downloaded");};
 }
 function arch(icon,t,p){return '<div class="architem"><b>'+ic(icon,17)+esc(t)+"</b><p>"+esc(p)+"</p></div>"}
 
@@ -694,6 +1168,7 @@ function leadModal(id){
   ok=markBad("lf-email",!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))&&ok;
   ok=markBad("lf-value",!(value>0))&&ok;
   if(!ok){toast("Please fix the highlighted fields");return}
+  if(!l&&limitHit("leads")!==null){closeModal();upgradeModal("leads");return}
   var data={name:name,company:company,email:email,phone:$("#lf-phone").value.trim(),value:value,
     stage:$("#lf-stage").value,source:$("#lf-source").value,notes:$("#lf-notes").value.trim()};
   if(l){Object.assign(l,data);l.lastTouch=Date.now();log("Lead <b>"+esc(name)+"</b> updated","");}
@@ -739,6 +1214,7 @@ function invoiceModal(prefillClient){
   var client=$("#if-client").value.trim(),desc=$("#if-desc").value.trim(),amount=Number($("#if-amount").value),ok=true;
   ok=markBad("if-client",!client)&&ok;ok=markBad("if-desc",!desc)&&ok;ok=markBad("if-amount",!(amount>0))&&ok;
   if(!ok){toast("Please fix the highlighted fields");return}
+  if(limitHit("invoices")!==null){closeModal();upgradeModal("invoices");return}
   var num="INV-"+(1042+S.invoices.length);
   S.invoices.unshift({id:uid(),ws:S.wsId,client:client,desc:desc,amount:amount,status:$("#if-status").value,
     issued:Date.now(),due:Date.now()+Math.max(0,Number($("#if-due").value)||14)*864e5,number:num});
@@ -750,7 +1226,7 @@ function invoiceModal(prefillClient){
 function closeSide(){$("#sidebar").classList.remove("open");$("#scrim").classList.remove("on");$("#burger").setAttribute("aria-expanded","false")}
 $("#burger").onclick=function(){var open=$("#sidebar").classList.toggle("open");$("#scrim").classList.toggle("on",open);$("#burger").setAttribute("aria-expanded",String(open))};
 $("#scrim").onclick=closeSide;
-$("#wsSelect").onchange=function(e){S.wsId=e.target.value;aiLeadId="";aiOut=null;save();render();closeSide();toast("Switched to "+ws().name+" — you are "+ws().role)};
+$("#wsSelect").onchange=function(e){S.wsId=e.target.value;aiLeadId="";aiOut=null;knowledgeOut=null;lastApiKey="";save();render();closeSide();toast("Switched to "+ws().name+" — you are "+ws().role)};
 
 load();render();
 </script>
